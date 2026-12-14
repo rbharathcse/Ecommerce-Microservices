@@ -1,7 +1,8 @@
 package com.app.ecom.Controller;
 
 
-import com.app.ecom.model.User;
+import com.app.ecom.dto.UserRequest;
+import com.app.ecom.dto.UserResponse;
 import com.app.ecom.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -16,19 +17,18 @@ public class UserController {
     private final UserService userService;
 
     @GetMapping("/getAllUser")
-    public ResponseEntity<List<User>> getAllUsers(){
+    public ResponseEntity<List<UserResponse>> getAllUsers(){
         return ResponseEntity.ok(userService.getAllUsers());
     }
 
     @GetMapping("/get/{id}")
-    public ResponseEntity<User> getUserById(Long id){
+    public ResponseEntity<UserResponse> getUserById(Long id){
         return ResponseEntity.ok(userService.getUserById(id));
     }
 
     @PostMapping("/save")
-    public ResponseEntity<User> saveUser(@RequestBody User user){
-        System.out.println("Received User: " + user);
-
-        return ResponseEntity.ok(userService.saveUser(user));
+    public ResponseEntity<String> saveUser(@RequestBody UserRequest user){
+        userService.saveUser(user);
+        return ResponseEntity.ok("User saved successfully");
     }
 }
