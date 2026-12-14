@@ -1,0 +1,21 @@
+### GET request to example server
+Get http://localhost:8080/api/user/getAllUsers
+
+### POST request to create user
+POST http://localhost:8080/api/user/save
+Content-Type: application/json
+
+{
+  "firstname": "Bharath",
+  "lastname": "Kumar",
+  "email": "bharath@gmail.com",
+  "phone": "9876543210",
+  "role": "CUSTOMER",
+  "address": {
+    "street": "MG Road",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "country": "India",
+    "zipcode": "560001"
+  }
+}
