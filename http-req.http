@@ -1,6 +1,9 @@
 ### GET request to example server
 Get http://localhost:8080/api/user/getAllUsers
 
+### GET products within price Range
+GET http://localhost:8080/api/product/priceRange?minPrice=200&maxPrice=500
+
 ### POST request to create user
 POST http://localhost:8080/api/user/save
 Content-Type: application/json
@@ -19,3 +22,30 @@ Content-Type: application/json
     "zipcode": "560001"
   }
 }
+
+### Post req to create product
+POST http://localhost:8080/api/product
+Content-Type: application/json
+
+{
+  "name" : "shirt",
+  "description" : "shirts",
+  "price" : "498",
+  "stockQuantity" : "5",
+  "category" : "clothing",
+  "imageUrl" : "http:example.com/image"
+}
+
+### put Request
+PUT http://localhost:8080/api/product/1
+Content-Type: application/json
+
+{
+  "name" : "shirt1",
+  "description" : "shirts",
+  "price" : "499.99",
+  "stockQuantity" : "5",
+  "category" : "clothing",
+  "imageUrl" : "http:example.com/image"
+}
+

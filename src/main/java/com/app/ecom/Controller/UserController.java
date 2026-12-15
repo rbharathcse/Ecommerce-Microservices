@@ -16,13 +16,13 @@ import java.util.List;
 public class UserController {
     private final UserService userService;
 
-    @GetMapping("/getAllUser")
+    @GetMapping({"", "/getAllUser"})
     public ResponseEntity<List<UserResponse>> getAllUsers(){
         return ResponseEntity.ok(userService.getAllUsers());
     }
 
-    @GetMapping("/get/{id}")
-    public ResponseEntity<UserResponse> getUserById(Long id){
+    @GetMapping({"/{id}", "/get/{id}"})
+    public ResponseEntity<UserResponse> getUserById(@PathVariable Long id){
         return ResponseEntity.ok(userService.getUserById(id));
     }
 
@@ -30,5 +30,17 @@ public class UserController {
     public ResponseEntity<String> saveUser(@RequestBody UserRequest user){
         userService.saveUser(user);
         return ResponseEntity.ok("User saved successfully");
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UserResponse> updateUser(
+            @PathVariable Long id, @RequestBody UserRequest user){
+        return ResponseEntity.ok(userService.updateUser(id, user));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id){
+        userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
     }
 }

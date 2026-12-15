@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Data
 public class UserResponse {
-    private String Id;
+    private Long Id;
     private String firstname;
     private String lastname;
     private String email;
