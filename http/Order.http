@@ -1,0 +1,5 @@
+### POST to place an order
+POST http://localhost:8080/api/order/place
+X-User-ID : 1
+
+###

@@ -1,0 +1,14 @@
+### Get all cart items
+GET http://localhost:8080/api/cart/getCart
+X-User-ID: 1
+
+### Add product to cart
+POST http://localhost:8080/api/cart/addToCart
+Content-Type: application/json
+X-User-ID: 1
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+

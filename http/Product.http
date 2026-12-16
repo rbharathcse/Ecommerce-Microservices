@@ -1,0 +1,31 @@
+### Get all products
+GET http://localhost:8080/api/product
+
+### Get products within price range
+GET http://localhost:8080/api/product/priceRange?minPrice=200&maxPrice=500
+
+### Create product
+POST http://localhost:8080/api/product
+Content-Type: application/json
+
+{
+  "name": "shirt",
+  "description": "shirts",
+  "price": 498,
+  "stockQuantity": 5,
+  "category": "clothing",
+  "imageUrl": "http:example.com/image"
+}
+
+### Update product by ID
+PUT http://localhost:8080/api/product/1
+Content-Type: application/json
+
+{
+  "name": "shirt1",
+  "description": "shirts",
+  "price": 499.99,
+  "stockQuantity": 5,
+  "category": "clothing",
+  "imageUrl": "http:example.com/image"
+}

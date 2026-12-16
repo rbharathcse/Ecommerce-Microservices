@@ -7,18 +7,27 @@ import com.app.ecom.dto.CartItemRequest;
 import com.app.ecom.model.CartItem;
 import com.app.ecom.model.Product;
 import com.app.ecom.model.User;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class CartService {
     private final CartItemRepository cartItemRepository;
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
+
+    public Optional<List<CartItem>> getCartItems(String userId){
+        return userRepository.findById(Long.valueOf(userId))
+                .map(cartItemRepository::findByUser);
+    }
+
 
     public boolean addToCart(String userId, CartItemRequest request) {
         if (userId == null || userId.isBlank() || request == null) {
@@ -29,12 +38,6 @@ public class CartService {
             return false;
         }
 
-        Long parsedUserId;
-        try {
-            parsedUserId = Long.parseLong(userId);
-        } catch (NumberFormatException exception) {
-            return false;
-        }
 
         Optional<Product> productOpt = productRepository.findById(request.getProductId());
         if (productOpt.isEmpty()) {
@@ -47,7 +50,7 @@ public class CartService {
             return false;
         }
 
-        Optional<User> user = userRepository.findById(parsedUserId);
+        Optional<User> user = userRepository.findById(Long.valueOf(userId));
         if (user.isEmpty()) {
             return false;
         }
@@ -70,5 +73,25 @@ public class CartService {
         }
 
         return true;
+    }
+
+    public boolean deleteItemFromCart(String userId, Long productId) {
+
+
+        Optional<Product> productOpt = productRepository.findById(productId);
+        Optional<User> user = userRepository.findById(Long.valueOf(userId));
+        if(productOpt.isPresent() && user.isPresent()){
+            cartItemRepository.deleteByUserAndProduct(user.get(),productOpt.get());
+            return true;
+        }
+
+
+        return false;
+    }
+
+    public void clearCart(String userId) {
+        Optional<User> user = userRepository.findById(Long.valueOf(userId));
+        user.ifPresent(cartItemRepository::deleteByUser);
+
     }
 }
