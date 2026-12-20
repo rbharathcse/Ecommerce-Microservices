@@ -1,4 +1,4 @@
-package com.app.ecom.controller;
+package com.app.ecom.Controller;
 
 import com.app.ecom.dto.OrderResponse;
 import com.app.ecom.service.OrderService;
