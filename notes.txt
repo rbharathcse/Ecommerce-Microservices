@@ -1,0 +1,5 @@
+docker: In built Springboot maven plugin uses Cloud Native Backpack to add all dependenies needed for the
+springboot application.
+Packeto buildpack - Implementation of Cloud Native Buildpacks : Packs eveything needed for the app into the
+container.
+Commands : ./mvnw spring-boot:build-image "-Dspring-boot.build-image.imageName=<dockerhub-username>/<application-name>"
